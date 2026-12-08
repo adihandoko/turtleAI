@@ -1,0 +1,10 @@
+# Minimal offline-ready Podman sandbox image for TurtleAI
+FROM registry.access.redhat.com/ubi10/python-312-minimal:latest
+
+USER 1001
+WORKDIR /workspace
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    NO_PROXY=*
+
+CMD ["python3", "--version"]

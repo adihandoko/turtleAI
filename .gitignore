@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Local runtime artifacts, models, binaries, and logs
+models/
+bin/
+logs/
+workspace/
+
+# Secrets / local env
+.env
+.env.*
+!.env.example

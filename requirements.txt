@@ -1,0 +1,8 @@
+# Core Phase 1 dependencies (already present in system Python 3.12 on Rocky Linux 10)
+PyYAML>=6.0.1
+click>=8.1.0
+pydantic>=2.0.0
+pytest>=8.0.0
+
+# Optional / future phases (do NOT install automatically without approval)
+# psutil>=5.9.0  # Phase 6: hardware monitoring (optional; Linux /proc and /sys fallback supported)

@@ -1,0 +1,98 @@
+# TurtleAI Configuration
+# Philosophy: Think locally. Work steadily.
+
+mode: eco  # eco | balanced
+
+hardware:
+  warning_temp_c: 80.0
+  pause_temp_c: 92.0
+  resume_temp_c: 72.0
+  max_ram_percent: 85.0
+  max_core_percent: 70.0
+  eco_max_cores: 1
+  balanced_max_cores: 2
+  rabbit_max_cores: 4
+  eco_delay_seconds: 5.0
+  balanced_delay_seconds: 1.0
+  rabbit_delay_seconds: 0.0
+  eco_cpu_duty_cycle: 0.45
+  balanced_cpu_duty_cycle: 0.75
+  rabbit_cpu_duty_cycle: 1.0
+  cooldown_poll_seconds: 5.0
+
+execution:
+  max_retries: 2
+  max_iterations: 10
+  task_timeout_minutes: 30
+  command_timeout_seconds: 300
+  max_output_bytes: 65536
+  auto_split: true
+  split_char_threshold: 1500
+  split_max_files: 1
+
+model:
+  runtime: llama.cpp
+  binary_path: ./bin/llama-cli
+  model_name: qwen2.5-coder-3b-q4_k_m
+  model_path: ./models/qwen2.5-coder-3b-instruct-q4_k_m.gguf
+  context_size: 2048
+  temperature: 0.1
+  threads: 4
+
+sandbox:
+  engine: podman
+  image: turtleai-sandbox:local
+  network: none
+  privileged: false
+  workspace_dir: ./workspace
+
+safety:
+  allowed_commands:
+    - pwd
+    - ls
+    - cat
+    - grep
+    - find
+    - git status
+    - git diff
+    - pytest
+    - go test
+    - go build
+    - go vet
+    - gofmt
+    - make test-db
+  restricted_commands:
+    - rm
+    - sudo
+    - chmod
+    - chown
+    - dnf
+    - yum
+    - pip
+    - git push
+  require_approval_for_restricted: true
+
+logging:
+  log_dir: ./logs
+  level: INFO
+  max_bytes: 10485760
+  backup_count: 5
+
+paths:
+  instructions_dir: ./instructions
+  state_file: ./logs/runtime_state.json
+
+assist:
+  enabled: false
+  provider: none  # none | gemini | antigravity
+  gemini_model: gemini-3.5-flash
+  api_key: ""
+  api_key_env: GEMINI_API_KEY
+  agy_binary: agy
+  agy_model: ""
+  agy_effort: low
+  timeout_seconds: 120
+  use_for_planning: false  # local 3B handles micro-task planning to save agy/Gemini quota
+  use_for_targeted_patch: true  # true: send only locally-extracted snippets (<= max_context_chars) to assist for targeted edit_file/tool JSON
+  max_context_chars: 2400
+  escalate_after_failures: 2
